@@ -1,0 +1,51 @@
+test_id,label,passed
+1,List + direct response count once,t
+2,Question carries the meaning,t
+3,Explicit no retained,t
+4,"Ever, family and clinician-told excluded",t
+5,Precoordinated self-report,t
+6,Contradictory answers unresolved,t
+7,Proxy and revised instrument excluded,t
+8,Structural skip separate from no form,t
+9,Pen yes does not override CGM no,t
+10,Pen only does not imply CGM,t
+11,Unknown stays unknown,t
+12,Source and mapped answer conflict,t
+13,CGM valid and known denominators,t
+14,Typed IDs do not collide,t
+15,CGM percent from same form,t
+16,No cross-form percentage,t
+17,Out of range percentage rejected,t
+18,Dual capture of same score,t
+19,Equidistant follow-ups prefer earlier,t
+20,Inclusive lower bounds,t
+21,Above 27 and fractional scores excluded,t
+22,Conflicting days excluded,t
+23,Late baseline unavailable at index,t
+24,Outside both windows,t
+25,Discordant copies in one form,t
+26,Latest baseline and 120 day zero,t
+27,Outside observation period,t
+28,Day zero excluded as baseline,t
+29,Paired mean change,t
+30,Unobserved persons excluded,t
+31,Cohort templates equal candidate multiset,t
+32,All eighteen cohorts represented,t
+33,No survey association used as corroboration,t
+34,Three unambiguous T1DX value paths,t
+35,Linked copies never independent,t
+36,Unapproved report source excluded,t
+37,Two diagnosis rows count as one person,t
+38,Complete B cohort including nonresponse,t
+39,Intersection and union,t
+40,Prior record with explicit no,t
+41,Same day and day minus 366 excluded,t
+42,Three association levels preserved,t
+43,All primary Q and A rows retained,t
+44,Bounds independent of missingness model,t
+45,Multiselect counted as one item slot,t
+46,Partially completed form can contribute an item,t
+47,Repeat two does not borrow repeat one,t
+48,Branch skip with response flagged,t
+49,Answer without fact is unverified,t
+50,Empty branch differs from refusal,t

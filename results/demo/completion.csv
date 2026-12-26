@@ -1,0 +1,9 @@
+profile,form_version,vocabulary_id,concept_code,state,slots,forms,persons
+items,FORM-A-1,LOCAL,current_asthma,answer_unverified,1,1,1
+items,FORM-A-1,LOCAL,current_asthma,answered,1,1,1
+items,FORM-A-1,LOCAL,current_asthma,branch_skip,1,1,1
+items,FORM-A-1,LOCAL,current_asthma,not_sent,1,1,1
+items,FORM-A-1,LOCAL,current_asthma,refused,1,1,1
+items,FORM-A-1,LOCAL,current_asthma,route_conflict,1,1,1
+items,FORM-A-1,LOCAL,current_asthma,unanswered,1,1,1
+items,FORM-A-1,LOCAL,current_diseases,answered,1,1,1

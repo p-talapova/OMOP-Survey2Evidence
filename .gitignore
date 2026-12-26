@@ -1,0 +1,24 @@
+# Generated and site-specific output. Only frozen synthetic references are tracked.
+/results/*
+!/results/demo/
+!/results/r_synthetic_cohort.csv
+!/results/trialfrontier.csv
+/_site/
+/dist/
+/build/
+/SHA256SUMS
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+renv/library/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.sqlite*
+*.egg-info/
+.ipynb_checkpoints/
+survey2evidence/study/results/

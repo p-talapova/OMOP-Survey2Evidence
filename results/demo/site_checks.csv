@@ -1,0 +1,12 @@
+"test","passed"
+"reuse across two test questions",TRUE
+"t1dx profile alone",TRUE
+"phq9 profile alone",TRUE
+"strict domain catches three Measurement rows",TRUE
+"asthma profile alone",TRUE
+"items profile alone",TRUE
+"person mismatch stops run",TRUE
+"broken T1DX path stops run",TRUE
+"rollback leaves schema available",TRUE
+"existing schema is protected",TRUE
+"invalid identifier rejected",TRUE

@@ -1,0 +1,68 @@
+name: Test and publish demo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SQ_TEST_POSTGRES: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Locate the runner's PostgreSQL server tools
+        run: |
+          bin=$(pg_config --bindir)
+          for program in psql pg_ctl initdb; do test -x "$bin/$program"; done
+          echo "SQ_PG_BIN=$bin" >> "$GITHUB_ENV"
+      - name: Run unit and PostgreSQL regression tests
+        run: python -m unittest discover -s tests
+      - name: Compare the synthetic study with the frozen R reference
+        run: |
+          python -m survey2evidence check
+          python tests/compare.py
+      - name: Build and test the offline wheel
+        run: |
+          python build_wheel.py
+          python -m pip install --no-index --no-deps dist/*.whl
+          python -I -m survey2evidence optimize
+      - name: Build and test the public HTML
+        run: |
+          python web/build.py
+          node tests/explorer.cjs
+          node tests/report.cjs _site/optimizer.html
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified HTML
+        id: deployment
+        uses: actions/deploy-pages@v4

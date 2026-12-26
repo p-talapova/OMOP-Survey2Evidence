@@ -1,0 +1,19 @@
+profile,cohortId,cohortName
+asthma,100,Asthma survey target at index
+asthma,101,Self-reported current asthma at index
+asthma,102,Explicit negative current asthma at index
+t1dx,200,T1DX target at index
+t1dx,201,Recorded CGM user at index visit
+t1dx,202,Recorded CGM non-user at index visit
+phq9,300,PHQ-9 target at index
+phq9,301,Valid recorded PHQ-9 total on assessment day
+phq9,302,Recorded PHQ-9 total at or above threshold on assessment day
+asthma,103,Recorded asthma in independent source in days -365 to -1
+asthma,104,Both current report and independent documentation
+asthma,105,Either current report or independent documentation
+asthma,106,Explicit negative at index with prior documentation
+asthma,107,Current positive report with 365 days of observation
+asthma,108,Asthma comparison denominator with 365 days of observation
+items,400,Questionnaire target population
+items,401,At least one verified coded or numeric item at index
+items,402,Completed form at index

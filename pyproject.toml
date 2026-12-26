@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "survey2evidence"
+version = "0.3.0a2"
+requires-python = ">=3.10"
+description = "Survey and questionnaire studies using OMOP CDM, PostgreSQL and optional HADES"
+readme = "README.md"
+dependencies = []
+license = {file = "LICENSE"}
+keywords = ["omop", "ohdsi", "surveys", "phenotyping", "patient-reported-outcomes"]
+
+[project.urls]
+Source = "https://github.com/p-talapova/OMOP-Survey2Evidence"
+Demo = "https://p-talapova.github.io/OMOP-Survey2Evidence/"
+Documentation = "https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html"
+
+[project.scripts]
+survey2evidence = "survey2evidence.__main__:main"
+
+[tool.setuptools]
+packages = ["survey2evidence"]
+
+[tool.setuptools.package-data]
+survey2evidence = ["study/*.R", "study/R/*.R", "study/config/*", "study/sql/*.sql", "study/tests/*", "study/optimizer/*"]

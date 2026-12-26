@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Survey2Evidence | Compare OMOP questionnaire coding strategies</title>
+<meta name="description" content="Test 64 survey coding strategies on 12 phenotype queries. See how a single mapping gap changes reproducibility across two synthetic sites.">
+<style>
+:root{--ink:#123a3a;--teal:#006e61;--pale:#def3e8;--soft:#f5f6f1;--line:#d8e2dc;--muted:#4e6664;--orange:#ab5019;--sand:#fff1de}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--soft);font:15px/1.52 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div,footer{width:min(1170px,93%);margin:auto}
+.row,header>div,footer,.legend,.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{background:#113a3b;color:white}header>div{padding:15px 0}.brand{font-size:21px;letter-spacing:-.5px;font-weight:650}
+.tag,.eyebrow,th{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;font-weight:700}
+.tag{color:#c6f5de;border:1px solid #5b9083;border-radius:20px;padding:4px 11px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(33px,4.3vw,53px)/1.14 Georgia,serif;letter-spacing:-.036em;margin:28px 0 9px}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.35px}h3{font-size:15px}
+p{color:var(--muted)}.intro{font-size:16px;max-width:91ch;margin-bottom:22px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;min-width:0}
+.controls,.duo,.audit,.scores{display:grid;gap:17px;align-items:stretch}
+.controls{grid-template-columns:1.32fr 1fr 1.02fr auto;align-items:center;gap:24px}
+label,.label,summary{font-size:14px;font-weight:650}summary{cursor:pointer}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--teal);max-width:100%}
+button,select{border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white;padding:8px 11px;font-size:14px}
+button:hover,select:hover{border-color:var(--teal)}:focus-visible{outline:3px solid #d88835;outline-offset:3px}
+.switch{display:flex;background:#eef3ef;border-radius:10px;padding:3px;gap:3px;margin-top:5px}
+.switch button{flex:1 1 auto;border:0;background:none;padding:6px 7px;font-size:13px;font-weight:650}
+.switch button[aria-pressed=true]{background:var(--teal);color:white}
+#gap[aria-pressed=true]{background:#974716}
+output{float:right;color:var(--teal);font-size:16px;font-weight:700}input[type=range]{width:100%;height:22px;margin:11px 0 0}
+.duo{grid-template-columns:minmax(0,1.82fr) minmax(300px,1fr);margin:17px 0}
+.small,.legend,footer{font-size:13px;color:var(--muted)}.small{margin-top:6px}
+.legend{font-size:12px;gap:13px}.legend span:before{content:'';display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:5px;background:#a8b9b9}
+.legend span:nth-child(2):before{background:var(--teal)}.legend span:nth-child(3):before{background:#c66521}
+#plot{display:block;width:100%;margin:10px 0 5px}#plot circle[data-id]{cursor:pointer}#plot circle[data-id]:hover{stroke:#e78d35;stroke-width:4}
+.inspect{border-top:1px solid var(--line);padding-top:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inspect select{flex:1;min-width:160px}#inspection{min-height:38px;color:var(--ink);overflow-wrap:anywhere}
+.dark{background:#113a3b;color:white;border-color:#113a3b}
+.dark .eyebrow{color:#a6e4c7}.dark .small{color:#cee8de}.dark .row{border-bottom:1px solid #396160;padding:9px 0;font-size:14px}
+.dark h3{margin-top:17px}.dark .value{font:normal 61px/1.16 Georgia,serif}.dark .value em{font-style:normal;font-size:28px;color:#aad2c6}
+.dark strong{font-size:17px}.dark ul{padding:0 0 0 19px;margin:7px 0 3px;font-size:14px}.dark li::marker{color:#95d5b5}.dark li{margin:3px 0}
+.eyebrow{color:var(--teal);margin-bottom:4px}
+.badge{background:var(--pale);color:#00594e;padding:6px 10px;border-radius:8px;font-weight:650;font-size:13px}
+.warn{background:var(--sand);color:var(--orange)}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;margin:10px 0 8px;white-space:nowrap;font-size:14px}
+th,td{padding:10px 11px;border-bottom:1px solid #e6eae6}th{color:var(--muted);letter-spacing:.7px}
+th:first-child,td:first-child{text-align:left}.active{background:#e7f6ee;font-weight:650}
+.audit{grid-template-columns:1fr 1fr;margin:17px 0}
+#states{display:grid;grid-template-columns:repeat(2,1fr);column-gap:24px;margin:10px 0}
+#states div,.check{padding:6px 0;border-bottom:1px solid #e5ece6;font-size:14px}
+#states strong{float:right}
+.check{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.check b{color:var(--teal);white-space:nowrap;font-size:13px}.check b.diff{color:var(--orange)}
+#flag{color:var(--orange)}details p,details li{margin-top:9px;color:var(--muted);max-width:100ch}
+footer{padding:17px 0 30px}noscript{font-size:18px}
+@media(max-width:980px){.controls{grid-template-columns:1fr 1fr;gap:12px 25px}.duo{grid-template-columns:1fr}.card{padding:18px}.dark .value{font-size:48px}}
+@media(max-width:700px){.controls,.audit{grid-template-columns:1fr}.card{padding:15px}.legend{gap:9px}.tag{font-size:9px}.brand{font-size:18px}.intro{font-size:15px}.inspect select{min-width:100%}.duo,.audit{gap:12px;margin:12px 0}.small{font-size:13px}h1{margin-top:19px}#states{column-gap:14px}.check{font-size:13px}}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a{color:#d8f1e8;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{text-decoration:underline}
+.switch button{min-height:36px}.scroll{scrollbar-gutter:stable}td.diff{color:#90400d;background:#fff1de;font-weight:650}
+#comparison{color:var(--ink);font-weight:600}a{color:var(--teal);text-underline-offset:4px}
+@media(max-width:480px){.controls>div{min-width:0}.switch button{padding:6px 4px}.switch{gap:0}.duo,.audit,.controls{grid-template-columns:minmax(0,1fr)}nav{gap:14px}nav a{font-size:13px}.dark .row{font-size:13px}.legend{gap:10px}.inspect select{width:100%}}
+</style>
+</head>
+<body>
+<header><div><div class="brand"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 5H14L25 13M4 21H14L25 13" fill="none" stroke="#9de5c0" stroke-width="2.5"/><g fill="#9de5c0"><circle cx="4" cy="5" r="3"/><circle cx="4" cy="21" r="3"/></g><circle cx="25" cy="13" r="4" fill="#ffbb69"/></svg>Survey2Evidence</div><nav aria-label="Project"><a href="https://p-talapova.github.io/OMOP-Survey2Evidence/">Cohort explorer</a><a href="https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html">Study guide</a><a href="https://github.com/p-talapova/OMOP-Survey2Evidence">GitHub ↗</a></nav></div></header>
+<main>
+<noscript>Open this file in a browser with JavaScript enabled to explore the benchmark.</noscript>
+<div class="eyebrow" style="margin-top:26px">Synthetic experiment · Two sites · Three questionnaire versions</div>
+<h1 style="margin-top:6px">Which answers need a dedicated code?</h1>
+<p class="intro">A “Yes” can mean the participant has a history of asthma or a relative does. Both questions keep their original answers. Test when adding a code for the combined meaning helps a research team reproduce a cohort.</p>
+<section class="card controls" aria-label="Experiment settings">
+<div><div class="label">How researchers search</div><div class="switch" role="group" aria-label="Query workload"><button id="mixed">Mixed</button><button id="sql">Pair-aware SQL</button><button id="codes">Codes only</button></div></div>
+<div><label for="budget">Limit on new local codes</label><output for="budget" id="cap"></output><input id="budget" type="range" min="0" max="10" step="1"></div>
+<div><div class="label">Version 3 mappings</div><div class="switch" role="group" aria-label="Held-out mappings"><button id="complete">Complete</button><button id="gap">Mapping gap</button></div></div>
+<button id="reset">Reset</button>
+</section>
+<p class="small" id="comparison" role="status"></p>
+<div class="duo">
+<section class="card">
+<div class="row"><h2>Coverage and vocabulary size</h2><div class="legend"><span>Other policy</span><span>Pareto</span><span>Selected</span></div></div>
+<p class="small" id="chartNote"></p>
+<svg viewBox="0 0 600 254" role="img" aria-label="Each dot shows the number of new concepts and exact query tasks in development. Use the policy menu below to inspect points." id="plot"></svg>
+<div class="inspect"><label for="inspect">Inspect a point</label><select id="inspect"></select></div>
+<p class="small" id="inspection" aria-live="polite"></p>
+<p class="small">Inspecting a point leaves the selection unchanged. Overlapping points share coordinates. The Pareto test also considers rule edits and derived rows.</p>
+</section>
+<section class="card dark" aria-live="polite"><div class="eyebrow" id="choice"></div>
+<div class="value"><span id="exact"></span><em id="total"></em></div>
+<p class="small">queries reproduced exactly across sites and interfaces on version 3</p>
+<div class="row"><span>New concepts</span><strong id="codesUsed"></strong></div>
+<div class="row"><span>Rule edits · development</span><strong id="edits"></strong></div>
+<div class="row"><span>Derived rows · development</span><strong id="rows"></strong></div>
+<h3>Assertions with dedicated codes</h3><ul id="selected"></ul>
+<p class="small" id="frozen"></p>
+</section>
+</div>
+<section class="card">
+<div class="row"><div><div class="eyebrow">Validation</div><h2>Does the result hold on version 3?</h2></div><span class="badge" id="change"></span></div>
+<p class="small">One task combines a query, a site and a query interface. Development requires agreement on both V1 and V2. Exact results require matching positive, negative and unresolved groups. An unsupported query earns no credit.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Policy</th><th>New codes</th><th>Rule edits</th><th>Derived rows</th><th>Development</th><th>Held-out V3</th><th>Within limit</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="small" id="explain"></p>
+</section>
+<div class="audit">
+<section class="card"><div class="eyebrow">Held-out V3 · Shared across policies</div><h2>How the responses resolve</h2>
+<div id="states"></div>
+<p class="small" id="correct"></p><p class="small">An undetermined response stays unresolved. Only an explicit negative counts as “No”.</p>
+</section>
+<section class="card"><div class="eyebrow">Held-out V3 · Item audit</div><h2>Agreement with synthetic truth</h2><div id="items"></div>
+<p class="small" id="flag"></p>
+</section>
+</div>
+<details class="card" style="margin-bottom:14px" open>
+<summary>Which V3 queries can each site reproduce?</summary>
+<p class="small">Each cell compares the full cohort with the synthetic reference. A number counts people assigned to a different group. “Unsupported” means the interface cannot express that query with the selected codes. The site still retains its original answers.</p>
+<div class="scroll" tabindex="0"><table><thead><tr id="auditHead"></tr></thead><tbody id="auditBody"></tbody></table></div>
+<p class="small" id="mappingNote"></p></details>
+<details class="card"><summary>How the optimizer selects a policy</summary>
+<p>Pair-aware SQL can use the question together with its recorded answer. The code-only interface requires a dedicated representation for every assertion used by a query. Mixed gives both interfaces equal weight. The original responses remain available in every policy.</p>
+<p>Among policies within the concept limit, maximize exact tasks on development data. Resolve ties by minimizing new concepts, then rule edits, then derived rows, then policy ID. Changing the mapping test on V3 keeps that choice fixed.</p>
+<p>The chart shows the full development policy set. The dashed line is your limit. A policy is Pareto efficient if no alternative improves at least one objective while matching or improving all the others. Multiple policies can share a point.</p>
+<p>CGM stands for continuous glucose monitoring. Two local codes already represent positive reports of CGM and connected-pen use. Each selected assertion requires separate yes and no codes. Rule edits count changed item bindings for both polarities from V1 to V2. Derived rows count explicit yes and no responses after deduplication in development. The limit applies only to additional codes.</p>
+<p>Dedicated representations describe survey reports. Clinical confirmation requires independent evidence. All codes and observations in this experiment are synthetic. Results depend on the chosen queries and interfaces.</p>
+<h3 style="margin-top:12px">Queries and required assertions</h3><ul id="queries"></ul>
+</details>
+</main>
+<footer><span>Survey2Evidence · Representation optimizer</span><span id="meta"></span></footer>
+<script id="data" type="application/json">__SURVEY_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const show=(id,text)=>{$(id).textContent=text};
+const fmt=n=>n.toLocaleString('en-US');
+const data=JSON.parse($('data').textContent);
+const byId=new Map(data.policies.map(p=>[p.id,p]));
+const label=key=>data.items.find(it=>it.key===key)?.label||key;
+const names=p=>p.selected.map(label).join(', ')||'Original pairs only';
+const choice=p=>p.selected.length===0?'Pairs only':p.selected.length===data.items.length?'Full':'Hybrid';
+const workloads=['mixed','sql','codes'], scenarios=['complete','gap'];
+let workload='mixed',scenario='complete',winner,efficient,inspection;
+const ceiling=Math.max(1,...data.policies.map(p=>p.new_codes));
+$('budget').max=ceiling;
+const cap=()=>Number($('budget').value);
+const score=p=>p.score[workload];
+const valid=p=>p.valid[scenario][workload];
+const total=()=>data.max_score[workload];
+const rank=(a,b)=>score(b)-score(a)||a.new_codes-b.new_codes||a.rule_edits-b.rule_edits||a.rows-b.rows||a.id-b.id;
+function add(node,tag,text,cls=''){
+  const child=document.createElement(tag);
+  child.textContent=text;
+  child.className=cls;
+  node.append(child);
+  return child;
+}
+function chart(){
+  const width=$('plot').clientWidth<465?380:600;
+  const h=254, left=40, span=width-62;
+  const x=n=>left+span*n/ceiling;
+  const y=n=>201-166*n/total();
+  const txt=(a,b,s,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="12" fill="#4e6664">'+s+'</text>';
+  let s=txt(0,14,'Exact tasks in development','start');
+  const ticks=new Set(Array.from({length:5},(_,i)=>Math.round(i*total()/4)));
+  for(const tick of ticks){
+    s+='<path d="M'+left+' '+y(tick)+'h'+span+'" stroke="#dce7e1"/>';
+    s+=txt(left-10,y(tick)+4,tick,'end');
+  }
+  for(let i=0;i<=ceiling;i++) if(i%Math.ceil(ceiling/(width<500?6:12))===0 || i===ceiling) s+=txt(x(i),222,i);
+  s+=txt(left+span/2,246,'New concepts');
+  s+='<path d="M'+x(cap())+' 26V207" stroke="#a65a25" stroke-width="1.6" stroke-dasharray="4,4"/>';
+  const group=new Map();
+  for(const p of data.policies){
+    const key=p.new_codes+'/'+score(p);
+    if(!group.has(key)) group.set(key,[]);
+    group.get(key).push(p);
+  }
+  for(const members of group.values()){
+    const p=members[0], chosen=members.includes(winner), front=members.some(m=>efficient.has(m.id));
+    const fill=chosen?'#c66521':front?'#006e61':'#a8b9b9';
+    const xy=' cx="'+x(p.new_codes)+'" cy="'+y(score(p))+'"';
+    if(members.includes(inspection))s+='<circle'+xy+' r="10" fill="none" stroke="#294a4c" stroke-width="1.4"/>';
+    s+='<circle'+xy+' data-id="'+p.id+'" r="'+(chosen?7.5:5.2)+'" fill="'+fill+'" stroke="white" stroke-width="1.4"><title>'+p.new_codes+' new concepts · '+score(p)+' exact · '+members.length+' policies</title></circle>';
+  }
+  $('plot').setAttribute('viewBox','0 0 '+width+' '+h);
+  $('plot').innerHTML=s;
+}
+function inspect(p){
+  inspection=p;
+  $('inspect').value=String(p.id);
+  show('inspection',names(p)+' · '+valid(p)+' / '+total()+' exact on V3 · '+p.rule_edits+' rule edits · '+fmt(p.rows)+' rows'+(p.new_codes>cap()?' · Above limit':'')+(efficient.has(p.id)?' · Pareto efficient':''));
+  chart();
+}
+function validate(){
+  const s=data.scenarios[scenario];
+  const supported=data.queries.filter(q=>q.requires.every(k=>winner.selected.includes(k))).length;
+  const unavailable=workload==='sql'?0:(data.queries.length-supported)*data.n_sites;
+  const changed=total()-valid(winner)-unavailable;
+  const scope=workload==='mixed'?'both interfaces':workload==='sql'?'question and answer pairs':'dedicated codes only';
+  show('comparison',data.queries.length+' queries × '+data.n_sites+' sites using '+scope+' · '+valid(winner)+' exact · '+unavailable+' unsupported · '+changed+' with changed membership');
+  for(const key of scenarios)$(key).setAttribute('aria-pressed',String(scenario===key));
+  show('exact',valid(winner));
+  show('total',' / '+total());
+  const loss=winner.valid.complete[workload]-valid(winner);
+  $('change').className='badge'+(scenario==='gap'?' warn':'');
+  show('change',scenario==='complete'?'Complete mapping test':loss>0?loss+' fewer exact tasks vs. complete':'Mapping gap · policy held fixed');
+  $('compare').replaceChildren();
+  for(const [key,p] of [['Pairs only',byId.get(0)],['Selected · '+choice(winner),winner],['Full',data.policies.find(p=>p.selected.length===data.items.length)]]){
+    const row=document.createElement('tr');
+    if(p===winner && key.startsWith('Selected'))row.className='active';
+    for(const v of [key,p.new_codes,p.rule_edits,fmt(p.rows),score(p)+' / '+total(),valid(p)+' / '+total(),p.new_codes<=cap()?'Yes':'No'])add(row,'td',v);
+    $('compare').append(row);
+  }
+  show('explain',workload==='sql'?'A pair-aware query can resolve these assertions directly. Extra codes add no coverage when the pairs can already answer every query.':workload==='codes'?'Each code-only query needs all of its required assertions represented by dedicated codes.':'Each query runs through both interfaces. The code-only interface abstains when a required dedicated code is missing.');
+  $('states').replaceChildren();
+  const reasons={yes:'Yes',no:'No',unknown:'Unknown',missing:'Missing',skip:'Skipped',refused:'Refused',conflict:'Conflicting',unmapped:'Unmapped'};
+  for(const [k,v] of Object.entries(s.reasons)){
+    const node=add($('states'),'div',reasons[k]||k);
+    add(node,'strong',fmt(v));
+  }
+  show('correct',fmt(s.correct)+' of '+fmt(s.total)+' person–item states match synthetic truth.');
+  $('items').replaceChildren();
+  for(const item of data.items){
+    const good=s.exact_items.includes(item.key);
+    const row=add($('items'),'div','','check');
+    add(row,'span',item.label);
+    add(row,'b',good?'Exact':'Review',good?'':'diff');
+  }
+  const consumers=workload==='mixed'?['sql','codes']:[workload];
+  const hdr=$('auditHead'),body=$('auditBody');
+  hdr.replaceChildren();body.replaceChildren();
+  add(hdr,'th','Phenotype query');
+  for(const intr of consumers)for(const site of ['A','B'])add(hdr,'th',(intr==='sql'?'Pairs':'Codes')+' · '+site);
+  for(const q of data.queries){
+    const tr=document.createElement('tr');
+    add(tr,'td',q.name);
+    for(const intr of consumers)for(const site of ['A','B']){
+      const result=s.query_audit.find(e=>e.query===q.name && e.site===site);
+      const supported=intr==='sql'||q.requires.every(k=>winner.selected.includes(k));
+      add(tr,'td',!supported?'Unsupported':result.exact?'Exact':String(result.misclassified)+' changed',supported&&!result.exact?'diff':'');
+    }
+    body.append(tr);
+  }
+  show('mappingNote',scenario==='gap'?'Site B has lost the V3 mapping for a positive CGM response. Affected answers are unresolved. Any conflicting responses that include this value lose their original conflict label.':'Both sites use reviewed V3 item and answer mappings. A positive connected-pen response is never counted as evidence of CGM use.');
+  show('flag',scenario==='gap'?'Check the affected mappings before interpreting apparent differences in cohort size.':'');
+}
+function compute(){
+  for(const key of workloads) $(key).setAttribute('aria-pressed',String(key===workload));
+  show('cap',cap());
+  winner=data.policies.filter(p=>p.new_codes<=cap()).sort(rank)[0];
+  efficient=new Set(data.frontier[workload]);
+  show('chartNote',data.policies.length+' policies · '+efficient.size+' Pareto efficient · dashed line at '+cap()+' new concepts');
+  show('choice','Selected · '+choice(winner)+' · #'+winner.id);
+  show('codesUsed',winner.new_codes+' / '+cap());
+  show('edits',winner.rule_edits);
+  show('rows',fmt(winner.rows));
+  $('selected').replaceChildren();
+  if(!winner.selected.length)add($('selected'),'li','None. Use item–answer pairs.');
+  for(const k of winner.selected)add($('selected'),'li',label(k)+' · '+data.items.find(it=>it.key===k).new_codes+' new');
+  show('frozen','Selected on development data. The V3 test cannot change this choice.');
+  $('inspect').replaceChildren();
+  for(const p of [...data.policies].sort((a,b)=>a.new_codes-b.new_codes||rank(a,b))) {
+    $('inspect').add(new Option('#'+p.id+' · '+p.new_codes+' new · '+score(p)+' exact'+(p===winner?' · selected':''),String(p.id)));
+  }
+  inspect(winner);validate();
+}
+function reset(){
+  workload='mixed';scenario='complete';$('budget').value=data.default_budget;compute();
+}
+for(const key of workloads)$(key).onclick=()=>{workload=key;compute()};
+for(const key of scenarios)$(key).onclick=()=>{scenario=key;inspect(inspection);validate()};
+$('reset').onclick=reset;
+$('inspect').onchange=()=>inspect(byId.get(Number($('inspect').value)));
+$('budget').oninput=compute;
+$('plot').onclick=e=>{
+  const p=byId.get(Number(e.target.dataset?.id));
+  if(!p)return;
+  const same=data.policies.filter(q=>q.new_codes===p.new_codes&&score(q)===score(p));
+  inspect(same[(same.indexOf(inspection)+1)%same.length]);
+};
+window.addEventListener('resize',chart);
+for(const q of data.queries)add($('queries'),'li',q.name+' — '+q.terms.map(t=>(t.startsWith('-')?'No · ':'Yes · ')+label(t.replace(/^-/,''))).join(', '));
+show('meta',fmt(data.n_people)+' synthetic people · '+data.n_sites+' sites · No data upload');
+reset();
+</script>
+</body>
+</html>

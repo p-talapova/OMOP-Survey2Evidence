@@ -1,0 +1,18 @@
+profile,voc,code,matches,domain_id
+asthma,LOCAL,current_asthma,1,Observation
+asthma,LOCAL,current_diseases,1,Observation
+asthma,LOCAL,daughter_history,1,Observation
+asthma,LOCAL,doctor_ever_told,1,Observation
+asthma,LOCAL,ever_asthma,1,Observation
+asthma,LOCAL,reported_current_asthma,1,Observation
+asthma,LOINC,LA32-8,1,Meas Value
+asthma,LOINC,LA33-6,1,Meas Value
+asthma,LOINC,LA4489-6,1,Meas Value
+asthma,SNOMED,195967001,1,Condition
+phq9,LOINC,44261-6,1,Observation
+t1dx,LOINC,LA32-8,1,Meas Value
+t1dx,LOINC,LA33-6,1,Meas Value
+t1dx,LOINC,LA4489-6,1,Meas Value
+t1dx,T1DX,cgm_binary,1,Observation
+t1dx,T1DX,cgm_use_perc,1,Measurement
+t1dx,UCUM,%,1,Unit
