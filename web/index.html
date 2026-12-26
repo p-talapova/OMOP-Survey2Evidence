@@ -26,6 +26,11 @@ p{color:var(--muted);max-width:66ch}
 .kicker{font-size:11.5px;font-weight:750;text-transform:uppercase;letter-spacing:.14em;color:var(--teal)}
 .hero,.trace,.next{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(22px,5vw,72px);align-items:center;padding:clamp(30px,4.5vw,64px) 0}
 .lead{font-size:17px}
+.steps{margin-top:16px;font-size:15px;border-left:3px solid var(--teal);background:#e7f1ea;padding:0 15px;border-radius:0 8px 8px 0}
+.steps summary{padding:10px 0;cursor:pointer;font-weight:680;color:var(--teal)}
+.steps ol{margin:0;padding:0 0 14px 21px}
+.steps li+li{margin-top:7px}
+.steps li::marker{font-weight:700;color:var(--teal)}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 button,select{font:inherit;cursor:pointer;color:var(--ink);background:white;border:1px solid #b2c6bf;border-radius:8px;padding:11px 13px;min-width:0}
 button{text-align:left;font-weight:600;display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:6px}
@@ -61,13 +66,14 @@ select{width:100%;margin-top:7px;font-size:15px}
 footer{padding:21px 0 36px;font-size:13px;color:var(--muted)}
 @media(max-width:855px){.hero,.trace,.next{grid-template-columns:1fr;gap:25px}h1{max-width:24ch}main,nav,footer{width:min(92%,630px)}.plot p{min-height:auto}.trace,.next{padding:30px 0}nav{gap:9px}.links{gap:14px}.plot{padding:20px}.case{padding:20px}.number{font-size:45px}}
 @media(max-width:460px){button{font-size:14px;padding:11px 9px}.links{width:100%;gap:5px}.bar{gap:4px}nav a{font-size:13px}.lead{font-size:16px}.plot svg text{font-size:17px}.plot{padding:18px 14px}select{font-size:14px}.case{padding:16px}.number span{font-size:14px}}
+@media(max-width:480px){.links{display:grid;grid-template-columns:auto auto;justify-content:start;gap:6px 22px}.links a{padding:2px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><nav aria-label="Project">
 <a class="brand" href="./"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 5H14L25 13M4 21H14L25 13" fill="none" stroke="#9de5c0" stroke-width="2.5"/><g fill="#9de5c0"><circle cx="4" cy="5" r="3"/><circle cx="4" cy="21" r="3"/></g><circle cx="25" cy="13" r="4" fill="#ffbb69"/></svg>Survey2Evidence</a>
-<div class="links"><a href="./optimizer.html">Coding experiment</a><a href="./guide.html">Study guide</a><a href="https://github.com/p-talapova/OMOP-Survey2Evidence">GitHub ↗</a></div>
+<div class="links"><a href="./guide.html#start">How to use</a><a href="./optimizer.html">Coding experiment</a><a href="./guide.html">Study guide</a><a href="https://github.com/p-talapova/OMOP-Survey2Evidence">GitHub ↗</a></div>
 </nav></header>
 <main>
 <noscript>Enable JavaScript to compare cohorts, or read the <a href="https://github.com/p-talapova/OMOP-Survey2Evidence#readme">worked example</a>.</noscript>
@@ -76,6 +82,15 @@ footer{padding:21px 0 36px;font-size:13px;color:var(--muted)}
 <div class="kicker">OMOP CDM · Interactive study</div>
 <h1>Who counts in an asthma cohort?</h1>
 <p class="lead">Survey2Evidence helps OMOP teams build cohorts from questionnaires and check why each person qualifies. Three people report current asthma. Three have a prior clinical record. Only one belongs to both groups.</p>
+<details class="steps">
+<summary>Step by step · Trace one response</summary>
+<ol>
+<li>Select <strong>Both sources</strong> below. Only the overlap counts, so 1 of 12 qualifies.</li>
+<li>Under <a href="#trace">Follow one response</a>, choose <strong>02 · A copied record</strong>. Read why the participant is excluded despite answering “Yes”.</li>
+<li>Return to the <a href="#prompt">evidence rules</a> and select <strong>Either source</strong>. The count rises to 5. Check participant 02 again. The self-report alone now qualifies.</li>
+<li>Try <strong>03 · A current “No”</strong>. Switch between <strong>Clinical record</strong> and <strong>Self-report</strong>. Both counts are 3. Which rule includes this person?</li>
+</ol>
+</details>
 <div id="prompt" class="label">Which evidence should qualify?</div>
 <div class="choices" role="group" aria-labelledby="prompt">
 <button id="report">Self-report</button><button id="record">Clinical record</button>
@@ -127,7 +142,7 @@ footer{padding:21px 0 36px;font-size:13px;color:var(--muted)}
 const get=id=>document.getElementById(id);
 const groups=JSON.parse(get('cohorts').textContent);
 const rules={
-  report:[107,'Three people report current asthma on the index date. A family history or a report of past asthma alone cannot qualify.'],
+  report:[107,'Three people report current asthma on the survey date. For a fair comparison with prior records, all 12 participants have 365 days of observation.'],
   record:[103,'Three people have an independent asthma record 1–365 days before the survey date. The study excludes records copied from the questionnaire.'],
   both:[104,'One person meets both criteria. The study excludes three records derived from the questionnaire so that a response cannot corroborate itself.'],
   either:[105,'Five distinct people qualify. The person who meets both criteria counts once. One person reports “No” but has a prior asthma record.']

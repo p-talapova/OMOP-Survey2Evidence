@@ -61,16 +61,32 @@ footer{padding:17px 0 30px}noscript{font-size:18px}
 nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a{color:#d8f1e8;text-decoration:none;font-size:14px;font-weight:600}nav a:hover{text-decoration:underline}
 .switch button{min-height:36px}.scroll{scrollbar-gutter:stable}td.diff{color:#90400d;background:#fff1de;font-weight:650}
 #comparison{color:var(--ink);font-weight:600}a{color:var(--teal);text-underline-offset:4px}
+.steps{margin:-6px 0 16px;background:#e7f1ea;border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:0 15px}
+.steps summary{color:var(--teal);padding:10px 0;font-size:15px}
+.steps ol{margin:0;padding:0 0 14px 21px}
+.steps li{margin:0;color:var(--ink)}
+.steps li+li{margin-top:7px}
+.steps li::marker{font-weight:700;color:var(--teal)}
+@media(max-width:480px){header nav{display:grid;grid-template-columns:auto auto;gap:6px 22px}nav a{padding:2px 0}}
 @media(max-width:480px){.controls>div{min-width:0}.switch button{padding:6px 4px}.switch{gap:0}.duo,.audit,.controls{grid-template-columns:minmax(0,1fr)}nav{gap:14px}nav a{font-size:13px}.dark .row{font-size:13px}.legend{gap:10px}.inspect select{width:100%}}
 </style>
 </head>
 <body>
-<header><div><div class="brand"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 5H14L25 13M4 21H14L25 13" fill="none" stroke="#9de5c0" stroke-width="2.5"/><g fill="#9de5c0"><circle cx="4" cy="5" r="3"/><circle cx="4" cy="21" r="3"/></g><circle cx="25" cy="13" r="4" fill="#ffbb69"/></svg>Survey2Evidence</div><nav aria-label="Project"><a href="https://p-talapova.github.io/OMOP-Survey2Evidence/">Cohort explorer</a><a href="https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html">Study guide</a><a href="https://github.com/p-talapova/OMOP-Survey2Evidence">GitHub ↗</a></nav></div></header>
+<header><div><div class="brand"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M4 5H14L25 13M4 21H14L25 13" fill="none" stroke="#9de5c0" stroke-width="2.5"/><g fill="#9de5c0"><circle cx="4" cy="5" r="3"/><circle cx="4" cy="21" r="3"/></g><circle cx="25" cy="13" r="4" fill="#ffbb69"/></svg>Survey2Evidence</div><nav aria-label="Project"><a href="https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html#start">How to use</a><a href="https://p-talapova.github.io/OMOP-Survey2Evidence/">Cohort explorer</a><a href="https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html">Study guide</a><a href="https://github.com/p-talapova/OMOP-Survey2Evidence">GitHub ↗</a></nav></div></header>
 <main>
 <noscript>Open this file in a browser with JavaScript enabled to explore the benchmark.</noscript>
 <div class="eyebrow" style="margin-top:26px">Synthetic experiment · Two sites · Three questionnaire versions</div>
 <h1 style="margin-top:6px">Which answers need a dedicated code?</h1>
 <p class="intro">A “Yes” can mean the participant has a history of asthma or a relative does. Both questions keep their original answers. Test when adding a code for the combined meaning helps a research team reproduce a cohort.</p>
+<details class="steps">
+<summary>Step by step · Find a missing mapping</summary>
+<ol>
+<li>Choose <strong>Mixed</strong>, set <strong>Limit on new local codes</strong> to <strong>4</strong> and select <strong>Complete</strong>. Read the exact and unsupported task counts below the controls.</li>
+<li>Select <strong>Mapping gap</strong>. The coding strategy stays fixed. Look for tasks with changed membership.</li>
+<li>Find <strong>Current CGM use</strong> in the <a href="#audit">site comparison</a>. Compare A with B. A number counts people whose classification changed. “Unsupported” means the interface cannot express the query.</li>
+<li>Restore <strong>Complete</strong>, select <strong>Pair-aware SQL</strong> and move the limit to <strong>0</strong>. Check how many tasks still match. <strong>Reset</strong> restores the report’s initial settings.</li>
+</ol>
+</details>
 <section class="card controls" aria-label="Experiment settings">
 <div><div class="label">How researchers search</div><div class="switch" role="group" aria-label="Query workload"><button id="mixed">Mixed</button><button id="sql">Pair-aware SQL</button><button id="codes">Codes only</button></div></div>
 <div><label for="budget">Limit on new local codes</label><output for="budget" id="cap"></output><input id="budget" type="range" min="0" max="10" step="1"></div>
@@ -112,7 +128,7 @@ nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}nav a{color:#d8f1e8;
 <p class="small" id="flag"></p>
 </section>
 </div>
-<details class="card" style="margin-bottom:14px" open>
+<details id="audit" class="card" style="margin-bottom:14px" open>
 <summary>Which V3 queries can each site reproduce?</summary>
 <p class="small">Each cell compares the full cohort with the synthetic reference. A number counts people assigned to a different group. “Unsupported” means the interface cannot express that query with the selected codes. The site still retains its original answers.</p>
 <div class="scroll" tabindex="0"><table><thead><tr id="auditHead"></tr></thead><tbody id="auditBody"></tbody></table></div>

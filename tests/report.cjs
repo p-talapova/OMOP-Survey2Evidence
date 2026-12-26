@@ -63,4 +63,25 @@ nodes.reset.onclick();
 assert.equal(+nodes.budget.value,data.default_budget);
 assert.equal(nodes.mixed['aria-pressed'],'true');
 assert.equal(nodes.complete['aria-pressed'],'true');
+// The public walkthrough quotes the default study. Other reports can use a
+// different seed, sample size or budget and only need the general checks above.
+if(file==='_site/optimizer.html'){
+  assert.equal(+nodes.budget.value,4);
+  assert.equal(+nodes.exact.textContent,38);
+  assert.equal(nodes.total.textContent,' / 48');
+  assert.match(nodes.comparison.textContent,/10 unsupported · 0 with changed membership$/);
+  nodes.gap.onclick();
+  assert.equal(+nodes.exact.textContent,30);
+  assert.match(nodes.comparison.textContent,/10 unsupported · 8 with changed membership$/);
+  const cgm=nodes.auditBody.children.find(row=>row.children[0].textContent==='Current CGM use');
+  assert.deepEqual(cgm.children.slice(1).map(cell=>cell.textContent),
+    ['Exact','18 changed','Exact','18 changed']);
+  nodes.complete.onclick();
+  nodes.sql.onclick();
+  nodes.budget.value=0;
+  nodes.budget.oninput();
+  assert.equal(+nodes.exact.textContent,24);
+  assert.equal(nodes.total.textContent,' / 24');
+  console.log('Verified the mapping exercise in the step-by-step guide.');
+}
 console.log('Report logic checks passed for '+checks+' budget/workload/scenario combinations.');

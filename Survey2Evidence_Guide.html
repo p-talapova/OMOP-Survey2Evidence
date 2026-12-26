@@ -53,7 +53,9 @@ body:not(.ready) .search,body:not(.ready) #print,body:not(.ready) #odds{display:
 <a class="demo-link" href="./index.html">Cohort explorer</a>
 <button type="button" id="print" aria-label="Print all chapters">Print all</button>
 </header>
-<div class="book"><nav id="nav" aria-label="Guide chapters"><h4>Research questions</h4><a href="#design"><i aria-hidden="true">01</i>Study design</a><a href="#pipeline"><i aria-hidden="true">02</i>Study pipeline</a><a href="#cases"><i aria-hidden="true">03</i>18 research scenarios</a><h4>Data representation</h4><a href="#wg"><i aria-hidden="true">04</i>Five ways to code answers</a><a href="#answers"><i aria-hidden="true">05</i>Reusing answer concepts</a><a href="#history"><i aria-hidden="true">06</i>Personal and family history</a><a href="#oncology"><i aria-hidden="true">07</i>Oncology and PRO-CTCAE</a><h4>Study methods</h4><a href="#phenotype"><i aria-hidden="true">08</i>Phenotype validation</a><a href="#response"><i aria-hidden="true">09</i>Nonresponse and missing data</a><a href="#trial"><i aria-hidden="true">10</i>PHQ-9 target trial</a><h4>Implementation</h4><a href="#run"><i aria-hidden="true">11</i>Run Survey2Evidence</a><a href="#site"><i aria-hidden="true">12</i>Prepare site data</a><a href="#python"><i aria-hidden="true">13</i>Binary outcomes in Python</a><a href="#hades"><i aria-hidden="true">14</i>HADES integration in R</a><div class="resources">
+<div class="book"><nav id="nav" aria-label="Guide chapters">
+<a href="#start"><strong>How to use Survey2Evidence</strong></a>
+<h4>Research questions</h4><a href="#design"><i aria-hidden="true">01</i>Study design</a><a href="#pipeline"><i aria-hidden="true">02</i>Study pipeline</a><a href="#cases"><i aria-hidden="true">03</i>18 research scenarios</a><h4>Data representation</h4><a href="#wg"><i aria-hidden="true">04</i>Five ways to code answers</a><a href="#answers"><i aria-hidden="true">05</i>Reusing answer concepts</a><a href="#history"><i aria-hidden="true">06</i>Personal and family history</a><a href="#oncology"><i aria-hidden="true">07</i>Oncology and PRO-CTCAE</a><h4>Study methods</h4><a href="#phenotype"><i aria-hidden="true">08</i>Phenotype validation</a><a href="#response"><i aria-hidden="true">09</i>Nonresponse and missing data</a><a href="#trial"><i aria-hidden="true">10</i>PHQ-9 target trial</a><h4>Implementation</h4><a href="#run"><i aria-hidden="true">11</i>Run Survey2Evidence</a><a href="#site"><i aria-hidden="true">12</i>Prepare site data</a><a href="#python"><i aria-hidden="true">13</i>Binary outcomes in Python</a><a href="#hades"><i aria-hidden="true">14</i>HADES integration in R</a><div class="resources">
 <a href="https://github.com/p-talapova/OMOP-Survey2Evidence">GitHub repository ↗</a>
 <a href="https://github.com/p-talapova/OMOP-Survey2Evidence/blob/main/Survey2Evidence.ipynb">Worked notebook ↗</a>
 <a href="https://github.com/p-talapova/OMOP-Survey2Evidence/blob/main/docs/Representation_optimizer.md">Benchmark methods ↗</a>
@@ -63,7 +65,7 @@ body:not(.ready) .search,body:not(.ready) #print,body:not(.ready) #odds{display:
 <div class="k">OMOP study guide &nbsp; / &nbsp; Synthetic examples</div>
 <h1>Three people reported asthma. Three had prior documentation. Only one was in both groups.</h1>
 <p>Survey2Evidence is a Python and SQL toolkit for building OMOP cohorts from questionnaires. Trace each result to the original answer, check which clinical records are independent and see who enters each cohort.</p>
-<div class="buttons"><a href="./optimizer.html">Try the coding demo →</a><a href="#run">Run the examples →</a><a href="#cases">Explore 18 scenarios →</a></div>
+<div class="buttons"><a href="#start">How to use Survey2Evidence →</a><a href="./optimizer.html">Try the coding demo →</a><a href="#run">Run the examples →</a><a href="#cases">Explore 18 scenarios →</a></div>
 </div>
 <div class="grid">
 <a href="#site"><b>ETL engineers</b>Link a response to the right form, person and event.</a>
@@ -296,6 +298,63 @@ body:not(.ready) .search,body:not(.ready) #print,body:not(.ready) #odds{display:
 <li>Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. Am J Epidemiol. 2016, 183(8), 758–64. <a href="https://doi.org/10.1093/aje/kwv254" rel="noopener noreferrer" target="_blank">doi 10.1093/aje/kwv254</a>.</li>
 </ol>
 <footer><a href="#pipeline">Study pipeline →</a></footer></article>
+<article id="start" aria-label="How to use Survey2Evidence" tabindex="-1">
+<div class="k">Getting started &nbsp; / &nbsp; Step by step</div>
+<h1>How to use Survey2Evidence</h1>
+<p>Start with a question. <strong>Would you include someone who reports asthma if the only supporting diagnosis was copied from their answer?</strong> Use the explorer to test two rules on the same person. Then check what happens when a site loses a mapping.</p>
+<p>Each browser exercise uses a different synthetic dataset. You can try them without installing software, signing in or uploading data. Open <strong>Step by step</strong> on either demo for instructions beside the controls. Select <strong>How to use</strong> to return here.</p>
+<div class="grid">
+<a href="./index.html"><b>Explore a cohort →</b>Trace one person from answer to decision.</a>
+<a href="./optimizer.html"><b>Test a mapping →</b>Compare two sites on the same queries.</a>
+<a href="#run"><b>Run locally →</b>Reproduce the examples with Python.</a>
+</div>
+<h2>1. Find out why someone qualifies</h2>
+<ol>
+<li>Open the <a href="./index.html">cohort explorer</a>. Select <strong>Both sources</strong>. The highlighted overlap contains <strong>1 of 12</strong> people. Each circle represents one source.</li>
+<li>Scroll to <strong>Follow one response</strong>. In <strong>Synthetic participant</strong>, choose <strong>02 · A copied record</strong>. Read <strong>Questionnaire</strong> and <strong>Independent evidence</strong>. The survey says “Yes”. One record repeats the answer and the other comes from an unapproved source. The decision is <strong>Excluded</strong>.</li>
+<li>Keep participant 02 selected. Return to the buttons and choose <strong>Either source</strong>. The count rises to <strong>5 of 12</strong>. Check the decision again. The self-report is now sufficient, so 02 is <strong>Included</strong>.</li>
+<li>Choose <strong>03 · A current “No”</strong>. Try <strong>Self-report</strong> and then <strong>Clinical record</strong>. Each selects three people, but only the second includes 03. A record seven days earlier answers a different question from “Do you currently have asthma?”</li>
+</ol>
+<p><strong>What to record in a study protocol.</strong> Specify whose answer counts, the time window and whether the clinical evidence must be independent. The explorer uses days 1–365 before the survey for prior records. A person who meets both criteria counts once under <strong>Either source</strong>.</p>
+<h2>2. See what a missing mapping changes</h2>
+<ol>
+<li>Open the <a href="./optimizer.html">coding experiment</a> and select <strong>Reset</strong>. Check that <strong>Mixed</strong>, <strong>4</strong> new local codes and <strong>Complete</strong> are selected. Twelve queries run at two sites through two interfaces, giving 48 tasks.</li>
+<li>Read the line below the controls. <strong>38 tasks match exactly</strong>. The other 10 are <strong>unsupported</strong> because the code-only interface lacks a required code. An exact match means the same people fall into the positive, negative and unresolved groups.</li>
+<li>Select <strong>Mapping gap</strong>. The experiment removes the mapping for a positive continuous glucose monitoring (CGM) response at site B on version 3. The selected coding strategy stays fixed. Now <strong>30 tasks match, 10 remain unsupported and 8 return different groups</strong>.</li>
+<li>Scroll to <strong>Which V3 queries can each site reproduce?</strong> Find <strong>Current CGM use</strong>. Site A still matches. Both site B columns show <strong>18 changed</strong>. The two interfaces report the same 18 people. Count them once.</li>
+<li>Return to the controls. Select <strong>Complete</strong>, choose <strong>Pair-aware SQL</strong> and move <strong>Limit on new local codes</strong> to <strong>0</strong>. All <strong>24 of 24</strong> tasks match. Only one interface is now in use, so the denominator has changed.</li>
+</ol>
+<p>To compare alternatives, choose a dot or use <strong>Inspect a point</strong>. The text below the chart describes that strategy. The large result still refers to the selected strategy. Use <strong>Reset</strong> to start over.</p>
+<h2>3. Check how missing answers affect an estimate</h2>
+<ol>
+<li>Open <a href="#design">Study design</a> and scroll to <strong>How much could missing responses change the estimate?</strong> In this example, 70 of 200 respondents answered “Yes”. Another 200 eligible people did not respond.</li>
+<li>Set <strong>Odds ratio</strong> to <strong>1.00</strong>. The observed proportion among respondents is <strong>35%</strong>. The estimate for all eligible people is <strong>50%</strong> if respondents and nonrespondents have the same odds of a positive answer within each stratum.</li>
+<li>Move the slider to <strong>2.00</strong>. The population estimate rises to <strong>55%</strong>. The observed 35% stays fixed. You changed an assumption about missing answers. See <a href="#response">Nonresponse and missing data</a> for the calculation.</li>
+</ol>
+<h2>4. Reproduce the examples on your computer</h2>
+<ol>
+<li>Use Python 3.10 or newer with SQLite 3.25 or newer. On <a href="https://github.com/p-talapova/OMOP-Survey2Evidence">GitHub</a>, select <strong>Code → Download ZIP</strong> and extract it. Open a terminal in the folder containing <code>build_wheel.py</code>. If your Python command is <code>python3</code> or <code>py</code>, use that in place of <code>python</code>.</li>
+<li>Run these commands one at a time. The first checks available programs. The other two work without PostgreSQL or R.
+<pre><code>python -m survey2evidence doctor
+python -m survey2evidence optimize
+python -m survey2evidence response</code></pre></li>
+<li>Open <code>results/optimizer/Survey2Evidence_Optimizer.html</code> in a browser. Compare the 38 and 30 exact matches with the online experiment. For the missing-response results, open <code>results/python_response/response_example.csv</code> and compare <code>complete_case</code> (0.35) with <code>standardized_MAR</code> (0.50).</li>
+<li>To build the cohorts, check that <code>doctor</code> found <code>psql</code>, <code>pg_ctl</code> and <code>initdb</code>. If necessary, install PostgreSQL server tools and set <code>SQ_PG_BIN</code> to their bin directory. From a non-administrator account, run the synthetic study and compare it with the saved R results.
+<pre><code>python -m survey2evidence check
+python tests/compare.py</code></pre></li>
+<li>Open <code>results/python_demo/counts.csv</code>. In the <code>persons</code> column, look for 1 in cohort 104 and 5 in cohort 105. Filter <code>synthetic_cohort.csv</code> by <code>subject_id</code> 2 to verify inclusion in 105 and exclusion from 104. Review <code>agreement.csv</code> to compare sources.</li>
+</ol>
+<p><strong>Why are there two self-report cohorts?</strong> Cohort 101 captures current self-reports. Cohort 107 also requires 365 days of observation, so it shares the comparison population with the clinical rule. Both contain three people here. They can differ at your site.</p>
+<h2>5. Prepare a study at your site</h2>
+<p>Work in your approved local environment. The public demo cannot connect to your database. Site mode reads OMOP data through a project-specific input schema and creates a new PostgreSQL study schema.</p>
+<ol>
+<li>Choose a <a href="#cases">research scenario</a>. Define the eligible population, index date, respondent and evidence rules. Check whether the scenario includes runnable code or describes a proposed protocol.</li>
+<li>Follow <a href="#site">Prepare site data</a>. In <a href="https://github.com/p-talapova/OMOP-Survey2Evidence/blob/main/survey2evidence/study/sql/contract.sql">contract.sql</a>, replace <code>__in__</code> with the name of a separate input schema before creating the six tables. Populate them from your source data. Use <a href="https://github.com/p-talapova/OMOP-Survey2Evidence/blob/main/survey2evidence/study/sql/bridge_example.sql">bridge_example.sql</a> as a T1DX example. Link answers to verified form instances and retain eligible nonrespondents.</li>
+<li>Review the local mappings for every form version. For asthma, replace the example <code>LOCAL</code> rules in <a href="https://github.com/p-talapova/OMOP-Survey2Evidence/blob/main/survey2evidence/study/sql/02_rules.sql">02_rules.sql</a>. Mark copies of survey answers before approving independent clinical sources.</li>
+<li>Follow the <strong>Site mode</strong> section of <a href="#run">Run Survey2Evidence</a> to configure PostgreSQL, schema names and profiles. Use an unused <code>SQ_STUDY_SCHEMA</code> for each run. Cohorts 103–108 require the asthma profile and <code>SQ_CLINICAL=yes</code>. Enable this only after reviewing source independence.</li>
+<li>With those settings in place, run <code>python -m survey2evidence site</code>. Review <code>counts.csv</code>, <code>audit.csv</code> and <code>manifest.json</code> in the new study subfolder under <code>results/local/</code>. Reconcile counts with local records and apply your site's disclosure rules before sharing aggregates.</li>
+</ol>
+<footer><a href="#design">Study design →</a></footer></article>
 <article id="pipeline" aria-label="Study pipeline" tabindex="-1"><div class="k">02 &nbsp; / &nbsp; Study pipeline</div><h1>Survey2Evidence study pipeline</h1>
 <p><strong>A proposed workflow for OHDSI observational studies using surveys, questionnaires and patient-reported outcomes.</strong></p>
 <p>Start with the research question and the population it concerns. One study might ask which response a participant selected. Another might ask whether the participant experienced an independently documented event. These questions can use the same source data and still require different denominators, time anchors and validation.</p>

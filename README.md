@@ -2,7 +2,7 @@
 
 **Build OMOP cohorts from questionnaire responses and trace why each person qualifies.** Survey2Evidence is a Python and PostgreSQL toolkit for teams who use surveys, registries and patient-reported outcomes in observational research.
 
-[**Try the interactive cohort explorer →**](https://p-talapova.github.io/OMOP-Survey2Evidence/) · [Compare coding strategies](https://p-talapova.github.io/OMOP-Survey2Evidence/optimizer.html) · [Read the study guide](https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html)
+[**Open the cohort explorer →**](https://p-talapova.github.io/OMOP-Survey2Evidence/) · [How to use Survey2Evidence](https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html#start) · [Compare coding strategies](https://p-talapova.github.io/OMOP-Survey2Evidence/optimizer.html) · [Study guide](https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html)
 
 ## Three people report asthma. Three have a clinical record. How many are the same people?
 
@@ -10,12 +10,21 @@
 
 | Evidence required | People who qualify | Cohort ID |
 |---|---:|---:|
-| Current self-report on the survey date | 3 | 107 |
+| Current self-report with 365 days of observation | 3 | 107 |
 | Independent asthma record in the preceding 365 days | 3 | 103 |
 | Both sources | 1 | 104 |
 | Either source, counting each person once | 5 | 105 |
 
-[Switch the rule and follow participant 02](https://p-talapova.github.io/OMOP-Survey2Evidence/#trace). The explorer uses results from the [synthetic study](survey2evidence/study/tests/fixture.sql). It runs in your browser without a database, login or data upload.
+## How to use Survey2Evidence
+
+Start in your browser with the [synthetic study](survey2evidence/study/tests/fixture.sql). No installation, login or upload is required.
+
+1. **Choose a rule.** Open the [cohort explorer](https://p-talapova.github.io/OMOP-Survey2Evidence/) and select **Both sources**. Only the overlap qualifies, so the count is **1 of 12**.
+2. **Check one decision.** Under **Follow one response**, choose **02 · A copied record**. The participant answered “Yes”. A condition row copied from that answer cannot corroborate it.
+3. **Change the rule.** Select **Either source**. The count rises to **5 of 12**, and participant 02 is now included. The source records stayed the same.
+4. **Test a mapping.** Open the [coding experiment](https://p-talapova.github.io/OMOP-Survey2Evidence/optimizer.html), select **Reset**, then **Mapping gap**. Exact matches fall from **38 to 30 of 48 tasks**. Find **Current CGM use** in the site comparison to see which site changed.
+
+The [step-by-step guide](https://p-talapova.github.io/OMOP-Survey2Evidence/guide.html#start) explains how to interpret the results, [run the examples locally](#run-locally) and [prepare a site study](docs/Site.md).
 
 ## What problem does this solve?
 
